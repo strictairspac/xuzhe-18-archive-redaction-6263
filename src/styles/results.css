@@ -27,3 +27,44 @@
 .scenario { display: grid; gap: 2px; text-align: left; padding: 9px 11px; border: 1px solid var(--line); color: var(--fg); background: var(--panel); }
 .scenario[aria-pressed=true] { background: var(--panel-strong); border-color: var(--accent); }
 .scenario small { font-size: 12px; }
+
+/* 圈选补盖 */
+.finding-row { width: 100%; }
+.finding-body { min-width: 0; flex: 1; }
+.finding-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.finding-head h3 { margin-bottom: 0; }
+.mask-layer { margin-top: 8px; }
+.mask-text {
+  white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2.05;
+  padding: 10px 12px; border: 1px solid var(--line); background: var(--bg);
+  font-size: 14px; border-radius: 2px; user-select: none;
+}
+.mask-text.selectable { user-select: text; cursor: text; }
+.mask-char { white-space: pre; }
+.mask-seg { border-radius: 2px; padding: 1px 0; position: relative; }
+.mask-auto { background: color-mix(in oklch, var(--ink) 12%, transparent); color: var(--fg); letter-spacing: .06em; }
+.mask-manual {
+  background: color-mix(in oklch, var(--warn) 22%, var(--panel));
+  outline: 1px solid color-mix(in oklch, var(--warn) 55%, transparent);
+}
+.mask-text.selectable .mask-manual:hover .mask-clear { display: inline-grid; }
+.mask-clear {
+  display: none; position: relative; inset: auto; width: 18px; height: 18px; line-height: 1;
+  align-items: center; justify-items: center; margin-left: 4px; padding: 0;
+  border: 1px solid var(--warn); background: var(--panel); color: var(--warn);
+  border-radius: 50%; font-size: 12px; cursor: pointer; vertical-align: middle;
+}
+.mask-hint { font-size: 12px; margin: 7px 0 0; color: var(--muted); }
+.doubtful-list { list-style: none; padding: 0; margin: 9px 0 0; display: grid; gap: 8px; }
+.doubtful-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 9px 12px; border: 1px solid var(--warn); background: color-mix(in oklch, var(--warn) 9%, var(--panel));
+}
+.doubtful-list code { font-family: var(--code); }
+.doubtful-list small { display: block; margin-top: 3px; }
+.doubtful-clear {
+  display: inline-grid; white-space: nowrap; width: auto; height: auto; padding: 5px 10px;
+  border-radius: 2px; position: static;
+}
+.stale-banner { padding: 10px 12px; border: 1px solid var(--warn); background: color-mix(in oklch, var(--warn) 9%, var(--panel)); }
+.frozen-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }

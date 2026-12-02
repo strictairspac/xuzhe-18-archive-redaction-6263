@@ -11,7 +11,7 @@ import RecordTable from '../components/RecordTable'
 import RecordEditor from '../components/RecordEditor'
 
 export default function Records() {
-  const { items, role } = useWorkspace()
+  const { items, role, reviews } = useWorkspace()
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState('')
   const [edited, setEdited] = useState<Item>()
@@ -29,7 +29,7 @@ export default function Records() {
           {groupNames(items).map(name => <option key={name}>{name}</option>)}</select></label>
         <small>{visible.length} / {items.length} 条</small>
       </div>
-      <RecordTable items={visible} fields={fields} editable={editable} onEdit={setEdited} />
+      <RecordTable items={visible} fields={fields} editable={editable} reviews={reviews} onEdit={setEdited} />
     </section>
     {edited && editable && <RecordEditor source={edited} onSave={workspace.save} onRemove={workspace.remove} onClose={() => setEdited(undefined)} />}
   </main>
